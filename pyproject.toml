@@ -1,0 +1,13 @@
+[project]
+name = "astrbot-plugin-vtv-provider"
+version = "1.0.0"
+description = "astrbot custom tts and stt"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+    "astrbot>=4.7.4",
+]

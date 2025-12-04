@@ -1,0 +1,5 @@
+name: astrbot_plugin_vtv_provider
+author: fluidcat
+description: vtv_provider
+version: 1.0.0
+repo: https://github.com/fluidcat/astrbot_plugin_vtv_provider
