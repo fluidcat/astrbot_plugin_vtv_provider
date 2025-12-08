@@ -8,7 +8,7 @@ jobs:
   add-to-project:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/add-to-project@release_version
+      - uses: actions/add-to-project@RELEASE_VERSION
         with:
           project-url: https://github.com/users/fluidcat/projects/4
           github-token: ${{ secrets.PROJECT_TOKEN }}
