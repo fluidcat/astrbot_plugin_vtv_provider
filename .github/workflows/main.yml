@@ -1,0 +1,14 @@
+name: Add Issue & PR to Project
+on:
+  issues:
+    types: [opened, reopened]
+  pull_request:
+    types: [opened, reopened]
+jobs:
+  add-to-project:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/add-to-project@release_version
+        with:
+          project-url: https://github.com/users/fluidcat/projects/4
+          github-token: ${{ secrets.PROJECT_TOKEN }}
