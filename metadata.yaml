@@ -1,5 +1,6 @@
 name: astrbot_plugin_vtv_provider
+display_name: STT&TTS 插件
 author: fluidcat
-description: vtv_provider
+description: 提供dify的STT，轩心云Api的TTS的插件，在模型提供商中添加使用
 version: 1.0.0
 repo: https://github.com/fluidcat/astrbot_plugin_vtv_provider
