@@ -5,12 +5,16 @@ from astrbot.api.star import Context, Star
 
 from .provider import *
 
+GLOBAL_CONFIG = None
+
 
 class VTVProviderPlugin(Star):
 
     def __init__(self, context: Context):
         super().__init__(context)
         self.context = context
+        global GLOBAL_CONFIG
+        GLOBAL_CONFIG = context.get_config()
 
     async def initialize(self):
         # 强制预清理：在导入适配器前，无条件删除既有 http_endpoint 注册，确保干净状态

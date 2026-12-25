@@ -2,12 +2,12 @@ import os
 import uuid
 import aiohttp
 
-from astrbot.core import astrbot_config
 from astrbot.core.provider.entities import ProviderType
 from astrbot.core.provider.provider import TTSProvider
 from astrbot.core.provider.register import register_provider_adapter
 from astrbot.core.utils.astrbot_path import get_astrbot_data_path
 from . import tts_provider_type_name as provider_type_name
+from ..main import GLOBAL_CONFIG
 
 yx520_tts_config = {
     "id": "yx520_tts_default",  # 实例id
@@ -106,7 +106,12 @@ class Yx520TTS(TTSProvider):
 
     async def terminate(self):
         self.provider_config.update({"enable": False})
-        astrbot_config.save_config()
+        if GLOBAL_CONFIG is not None:
+            for p in GLOBAL_CONFIG.get("provider", []):
+                if p.get("id") == self.provider_config.get("id"):
+                    p.update({"enable": False})
+                    GLOBAL_CONFIG.save_config()
+                    break
 
         if self.clientSession:
             await self.clientSession.close()
